@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" type='text/css' href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" />
+    <link rel="shortcut icon" href="./img/logo/web-app-manifest-192x192.png" type="image/x-icon">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <title>Santa Fe Nights - Descubre la vida nocturna</title>
+    <!-- Parse SDK + init + roles -->
+    <script src="https://unpkg.com/parse@3.4.4/dist/parse.min.js"></script>
+    <script>
+      Parse.initialize('02EWmwMuCCDiQCTIcngPXfBp67ZPltH6Jf0JvrJI','jYuArBV5Czd98ekDoqB9PMoDsyNJdjw1Jyka2Fvz');
+      Parse.serverURL='https://parseapi.back4app.com';
+    </script>
+    <script src="js/roles.js"></script>
+</head>
+
+<body>
+    <header>
+        <div class="header-container">
+            <a href="index.html" class="logo-link">
+                <img src="./img/logo.png" alt="Santa Fe Nights Logo">
+            </a>
+            <button class="menu-toggle" aria-label="Abrir menú">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <nav class="menu">
+    <ul>
+        <li><a href="#mapa">Mapa</a></li>
+        <li><a href="#categorias">Eventos especiales</a></li>
+        <li id="panel-link" style="display: none;"><a href="panel-organizadores.html">Panel Organizadores</a></li>
+    </ul>
+</nav>
+<div class="boton-acceso" id="auth-buttons">
+    <a href="#" class="btn btn-login" id="open-login-btn">Iniciar Sesión</a>
+</div>
+<div class="user-menu" id="user-menu">
+  <div class="user-menu-avatar" id="user-avatar">US</div>
+  <div class="user-menu-name" id="user-name"></div>
+  <div class="user-menu-dropdown" id="user-menu-dropdown">
+    <div class="user-menu-item" id="user-menu-panel" style="display:none;">Ir al Panel de Organizadores</div>
+    <div class="user-menu-item" id="user-menu-logout">Cerrar sesión</div>
+  </div>
+</div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="hero-content">
+                <h1>Descubre los mejores lugares de Santa Fe</h1>
+                <p>Bares, restaurantes y boliches para disfrutar en la capital santafesina.</p>
+            </div>
+            <div class="hero-overlay"></div>
+        </section>
+
+        <section id="mapa" class="mapa-section">
+            <div class="container">
+                <h2>Explora Santa Fe</h2>
+                <div class="mapa-container">
+                    <iframe 
+                        src="https://www.google.com/maps/d/embed?mid=1VJj-hIe_ZvaXzAn4VTCpnU-YUqSvKSs&ehbc=2E312F" 
+                        loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                </div>
+            </div>
+        </section>
+
+        <section id="categorias" class="categorias-section">
+            <div class="container">
+                <h2 id="eventos-especiales-titulo">Eventos especiales</h2>
+                <div id="eventos-especiales-grid" class="categorias-grid">
+                    <!-- Eventos especiales desde Parse -->
+                </div>
+            </div>
+        </section>
+
+        <section class="cta-section">
+            <div class="container">
+                <div class="cta-content">
+                    <h2>¿Querés publicitar tu evento?</h2>
+                    <p>Registrá tu evento en nuestra plataforma y llegá a miles de potenciales clientes que buscan eventos como el tuyo.</p>
+                    
+                    <div class="cta-buttons">
+    <a href="#" class="btn btn-primary" id="open-contact-modal-btn">Contactanos</a>
+</div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <img src="./img/logo.png" alt="Santa Fe Nights">
+                    <p>Descubrí los mejores lugares para disfrutar en Santa Fe, Argentina</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook"><i class="devicon-facebook-plain"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="devicon-twitter-original"></i></a>
+                        <a href="#" aria-label="Instagram">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-4.358-.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.59-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="footer-links">
+                    <div class="footer-column">
+                        <h4>Navegación</h4>
+                        <ul>
+                            <li><a href="#mapa">Mapa</a></li>
+                            <li><a href="#categorias">Eventos especiales</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 Santa Fe Nights. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modales -->
+    <div id="login-modal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close" aria-label="Cerrar modal">&times;</button>
+            <h2>Iniciar Sesión</h2>
+            <form id="login-form">
+                <div class="input-group">
+                    <input type="text" id="email" placeholder="Usuario o correo" required>
+                </div>
+                <div class="input-group">
+                    <input type="password" id="password" placeholder="Contraseña" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full">Ingresar</button>
+                <p class="modal-footer">¿No tenés cuenta? <a href="#" id="show-register">Contactanos para crear una cuenta</a></p>
+            </form>
+        </div>
+    </div>
+
+    <div id="user-register-modal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close" aria-label="Cerrar modal">&times;</button>
+            <h2>Crear Cuenta</h2>
+            <p class="modal-subtitle">Por ahora el registro de cuentas se hace por contacto directo. Escribinos desde el botón "Contactanos".</p>
+        </div>
+    </div>
+
+    <div id="contact-modal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close" aria-label="Cerrar modal">&times;</button>
+            <h2>Contacto Santa Fe Nights</h2>
+            <p class="modal-subtitle">Escribinos para publicar tu evento o crear tu cuenta de organizador</p>
+            <div class="input-group">
+                <label>Email</label>
+                <input type="text" value="contacto@santafenights.com" readonly>
+            </div>
+            <div class="input-group">
+                <label>Teléfono</label>
+                <input type="text" value="+54 9 342 000 0000" readonly>
+            </div>
+            <div class="input-group">
+                <label>Instagram</label>
+                <input type="text" value="@santafenights" readonly>
+            </div>
+        </div>
+    </div>
+
+    <!-- JS principal al final, con ruta correcta -->
+    <script src="js/script.js"></script>
+</body>
+
+</html>
